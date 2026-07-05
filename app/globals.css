@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Ghost Due — Global Styles & Design Tokens
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-base: #12141a;
+  --color-card: #1c2030;
+  --color-card-hover: #212638;
+
+  /* Ghost State palette */
+  --color-mint: #a8e6cf;
+  --color-yellow: #ffd93d;
+  --color-orange: #ffa96a;
+  --color-lavender: #c3b1e1;
+  --color-coral: #ff8b8b;
+
+  /* Typography */
+  --font-inter: "Inter", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── BASE RESET ──────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-base);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* ─── GHOST MASCOT ANIMATIONS ─────────────────────────────── */
+
+@keyframes ghost-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ghost-breathe {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(1.03) scaleY(0.97);
+  }
+}
+
+.ghost-float {
+  animation: ghost-float 3.5s ease-in-out infinite, ghost-breathe 4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* ─── TOAST DRAIN ANIMATION ───────────────────────────────── */
+
+@keyframes toast-drain {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* ─── REVEAL ANIMATION (deadline expand) ──────────────────── */
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-section {
+  animation: reveal-fade 0.3s ease forwards;
+}
+
+/* ─── CUSTOM PROGRESS SLIDER ──────────────────────────────── */
+
+.progress-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--thumb-color, #c3b1e1);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--thumb-color, rgba(195, 177, 225, 0.6));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 16px var(--thumb-color, rgba(195, 177, 225, 0.8));
+}
+
+.progress-slider::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+
+.progress-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--thumb-color, #c3b1e1);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--thumb-color, rgba(195, 177, 225, 0.6));
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ─── CARD HOVER EFFECTS ──────────────────────────────────── */
+
+.task-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+}
+
+/* ─── DATE INPUT STYLING ──────────────────────────────────── */
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── FOCUS STYLES ────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid rgba(195, 177, 225, 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── SELECTION ───────────────────────────────────────────── */
+
+::selection {
+  background: rgba(195, 177, 225, 0.3);
+  color: white;
 }
